@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Вкус путешествий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f0;color:#33251e;font-family:Georgia,serif;line-height:1.6}header{padding:20px 8%;display:flex;justify-content:space-between;background:#fff}header strong{font:900 20px Arial;color:#a94e32;letter-spacing:2px}nav a{font: bold 14px Arial;color:#49352c;text-decoration:none;margin-left:20px}
+.hero{padding:95px 9%;color:#fff;background:linear-gradient(90deg,#311d16d9,#311d1630),url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1500&q=85') center/cover;min-height:400px}
+.hero h1{font: bold clamp(38px,6vw,66px)/1.08 Arial;max-width:650px;margin:10px 0}.hero p{max-width:500px;font-size:19px}
+section{padding:55px 9%}.tag{color:#b85b3b;text-transform:uppercase;letter-spacing:2px;font:bold 12px Arial}h2{font: bold 34px Arial;margin:8px 0 25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.dish{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #542a1512}.dish img{width:100%;height:180px;object-fit:cover}.dish div{padding:18px}.dish h3{font: bold 21px Arial;margin:0}
+.panel{background:#f3e5d3;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel button{display:block;width:100%;text-align:left;padding:12px 15px;margin:8px 0;border:1px solid #d6b99b;background:#fffaf4;border-radius:10px;cursor:pointer;font-size:16px}.panel button.active{background:#a94e32;color:white;border-color:#a94e32}
+.result{background:#fff;padding:20px;border-radius:14px;min-height:130px}footer{background:#33251e;color:#fff;padding:24px;text-align:center}
+@media(max-width:650px){header{display:block}nav{margin-top:12px}.panel{grid-template-columns:1fr}}
+</style></head><body>
+<header><strong>ЕДА БЕЗ ГРАНИЦ</strong><nav><a href="#dishes">Блюда</a><a href="#choose">Выбор вкуса</a></nav></header>
+<div class="hero"><div class="tag" style="color:#f5c99d">Кулинарная карта мира</div><h1>У каждого путешествия свой вкус</h1><p>Знакомься с традициями разных стран через блюда, ароматы и семейные рецепты.</p></div>
+<section id="dishes"><div class="tag">Попробуй новое</div><h2>Вкусные остановки</h2><div class="grid">
+<article class="dish"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Пицца"><div><h3>Италия — пицца</h3><p>Тонкое тесто, томаты, сыр и простые ингредиенты, которые создают гармонию.</p></div></article>
+<article class="dish"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80" alt="Рамен"><div><h3>Япония — рамен</h3><p>Ароматный бульон, лапша и разнообразные добавки в одной глубокой тарелке.</p></div></article>
+<article class="dish"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Бургер"><div><h3>США — бургер</h3><p>Популярная уличная еда, которую можно менять под собственный вкус.</p></div></article>
+</div></section>
+<section id="choose"><div class="tag">Интерактивная дегустация</div><h2>Куда отправимся за вкусом?</h2><div class="panel"><div><h3>Выбери настроение</h3><button data-name="Италия" data-text="Попробуй пиццу или пасту и устрой уютный ужин в итальянском стиле.">Хочу что-то уютное</button><button data-name="Япония" data-text="Выбирай рамен, суши или мисо-суп — отличный повод открыть новые сочетания.">Хочу попробовать новое</button><button data-name="Мексика" data-text="Тако, кукуруза, фасоль и яркие соусы подойдут для любителей насыщенных вкусов.">Хочу ярких впечатлений</button></div><div class="result"><div class="tag">Твоя гастрономическая остановка</div><h3 id="place">Пока не выбрана</h3><p id="description">Нажми на один из вариантов слева — и получи идею для следующего кулинарного путешествия.</p></div></div></section>
+<footer>Учебный проект «Еда без границ» · Автор: Василий</footer>
+<script>
+document.querySelectorAll('.panel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.panel button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelector('#place').textContent=btn.dataset.name;document.querySelector('#description').textContent=btn.dataset.text;}));
+</script></body></html>

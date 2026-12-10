@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Путешествие в горы</title>
+<style>
+:root{--ink:#18312d;--green:#2d6655;--lime:#d8e8b8;--cream:#f6f4eb;--orange:#e58b52}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.logo{font-weight:900;letter-spacing:2px;color:var(--green)}nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-weight:bold}
+.hero{min-height:440px;padding:90px 9%;color:white;background:linear-gradient(90deg,rgba(8,35,29,.82),rgba(8,35,29,.15)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:650px;line-height:1.05;margin:0 0 18px}.hero p{max-width:520px;font-size:18px}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:13px 22px;border-radius:28px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+section{padding:55px 9%}.eyebrow{color:var(--green);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h2{font-size:34px;margin:6px 0 25px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #18312d12}.card img{width:100%;height:175px;object-fit:cover}.card div{padding:18px}.card h3{margin:0 0 8px}
+.tip{background:var(--lime);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.checks label{display:block;margin:10px 0}.progress{height:10px;background:#ffffffa8;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--green);transition:.25s}
+footer{background:var(--ink);color:#fff;padding:25px 9%;text-align:center}
+@media(max-width:650px){header{display:block}nav{margin-top:12px}nav a{margin:0 12px 0 0}.tip{grid-template-columns:1fr}.hero{padding-top:65px}}
+</style></head>
+<body>
+<header><div class="logo">ДАЛЬШЕ • ГОРЫ</div><nav><a href="#routes">Маршруты</a><a href="#tips">Подготовка</a><a href="#list">Чек-лист</a></nav></header>
+<main>
+<div class="hero"><p class="eyebrow" style="color:#d8e8b8">Путешествуй ближе к природе</p><h1>Там, где начинается свобода</h1><p>Открой горные тропы, вдохни свежий воздух и найди маршрут, который запомнится надолго.</p><a class="btn" href="#routes">Выбрать маршрут</a></div>
+<section id="routes"><div class="eyebrow">Идеи для путешествия</div><h2>Три направления</h2><div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80" alt="Горная долина"><div><h3>Зелёные долины</h3><p>Неспешные прогулки, хвойные леса и панорамы для первых походов.</p><b>Сложность: лёгкая</b></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=800&q=80" alt="Скалистые вершины"><div><h3>К скалистым вершинам</h3><p>Набор высоты, каменистые тропы и впечатляющие виды.</p><b>Сложность: средняя</b></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Озеро среди гор"><div><h3>Озёра высоко в горах</h3><p>Маршрут к прозрачной воде и тихим местам вдали от города.</p><b>Сложность: средняя</b></div></article>
+</div></section>
+<section id="tips"><div class="tip"><div><div class="eyebrow">Перед выходом</div><h2>Подготовься заранее</h2><p>Проверь прогноз погоды, сообщи близким о маршруте и оцени свои силы. Даже короткий поход требует внимания к безопасности.</p></div><div><h3>Полезно взять с собой</h3><ul><li>Удобную обувь и одежду по погоде</li><li>Воду и перекус</li><li>Карту или навигатор</li><li>Аптечку и заряженный телефон</li></ul></div></div></section>
+<section id="list"><div class="eyebrow">Маленькие шаги к большой поездке</div><h2>Мой походный чек-лист</h2><div class="tip"><div><h3>Отмечай готовые пункты</h3><div class="progress"><span id="bar"></span></div><p id="count">Готово: 0 из 5</p></div><div class="checks" id="checks"><label><input type="checkbox"> Проверить погоду</label><label><input type="checkbox"> Выбрать маршрут</label><label><input type="checkbox"> Собрать воду и еду</label><label><input type="checkbox"> Подготовить аптечку</label><label><input type="checkbox"> Зарядить телефон</label></div></div></section>
+</main><footer>Учебный проект «Дальше • Горы» · Автор: Василий</footer>
+<script>
+const boxes=[...document.querySelectorAll('#checks input')],bar=document.querySelector('#bar'),count=document.querySelector('#count');
+function update(){const n=boxes.filter(x=>x.checked).length;bar.style.width=(n/boxes.length*100)+'%';count.textContent=`Готово: ${n} из ${boxes.length}`;}
+boxes.forEach(x=>x.addEventListener('change',update));
+</script></body></html>

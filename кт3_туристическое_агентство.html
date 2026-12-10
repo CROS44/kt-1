@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Туристическое агентство — Горизонт</title>
+<style>
+:root{--navy:#172b4d;--blue:#276b8e;--gold:#e5ad55;--pale:#eef5f7}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--navy);line-height:1.55;background:#fff}
+header{padding:20px 8%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:23px;letter-spacing:2px;color:var(--blue)}nav a{margin-left:20px;text-decoration:none;color:var(--navy);font-weight:bold}
+.hero{padding:85px 9%;min-height:410px;color:#fff;background:linear-gradient(90deg,#102744dd,#10274422),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85') center/cover}.hero h1{font-size:clamp(38px,6vw,64px);max-width:650px;line-height:1.06;margin:8px 0}.hero p{max-width:520px;font-size:18px}.btn{background:var(--gold);color:#172b4d;border:0;border-radius:25px;padding:13px 22px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:55px 9%}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--blue);font-weight:bold}h2{font-size:34px;margin:8px 0 25px}
+.tours{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.tour{border:1px solid #e1e9ed;border-radius:17px;overflow:hidden}.tour img{width:100%;height:165px;object-fit:cover}.tour div{padding:18px}.tour h3{margin:0}.price{color:var(--blue);font-weight:bold}
+.calc{background:var(--pale);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field select,.field input{width:100%;padding:12px;border:1px solid #b9cbd4;border-radius:9px;font-size:16px;background:white}.total{background:white;border-radius:15px;padding:22px;align-self:center}.total strong{font-size:34px;color:var(--blue)}
+form{max-width:600px;background:var(--pale);padding:26px;border-radius:18px}form input,form textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #b9cbd4;border-radius:8px;font:inherit}form textarea{min-height:90px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:25px}
+@media(max-width:650px){header{display:block}nav{margin-top:12px}nav a{margin:0 12px 0 0}.calc{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand">ГОРИЗОНТ</div><nav><a href="#tours">Туры</a><a href="#calc">Калькулятор</a><a href="#contact">Заявка</a></nav></header>
+<div class="hero"><div class="eyebrow" style="color:#f5d69f">Открой мир вместе с нами</div><h1>Твоя следующая история начинается здесь</h1><p>Подбираем путешествия для тех, кто хочет увидеть больше, отдохнуть и наполнить жизнь впечатлениями.</p><a class="btn" href="#tours">Смотреть направления</a></div>
+<section id="tours"><div class="eyebrow">Популярные направления</div><h2>Выбери своё путешествие</h2><div class="tours">
+<article class="tour"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Итальянское побережье"><div><h3>Италия</h3><p>Города искусства, морские пейзажи и местная кухня.</p><span class="price">от 75 000 ₽</span></div></article>
+<article class="tour"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80" alt="Горный пейзаж"><div><h3>Альпы</h3><p>Свежий воздух, озёра и маршруты среди гор.</p><span class="price">от 68 000 ₽</span></div></article>
+<article class="tour"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80" alt="Греческий остров"><div><h3>Греция</h3><p>Солнечные острова, пляжи и древняя история.</p><span class="price">от 82 000 ₽</span></div></article>
+</div></section>
+<section id="calc"><div class="eyebrow">Планирование бюджета</div><h2>Калькулятор путешествия</h2><div class="calc"><div>
+<div class="field"><label for="destination">Направление</label><select id="destination"><option value="75000">Италия — 75 000 ₽</option><option value="68000">Альпы — 68 000 ₽</option><option value="82000">Греция — 82 000 ₽</option></select></div>
+<div class="field"><label for="people">Количество путешественников</label><input id="people" type="number" min="1" max="10" value="2"></div>
+<div class="field"><label for="nights">Количество ночей</label><input id="nights" type="number" min="1" max="30" value="7"></div>
+</div><div class="total"><div class="eyebrow">Предварительная стоимость</div><strong id="sum">150 000 ₽</strong><p id="details">2 человека · 7 ночей</p><small>Расчёт ориентировочный и предназначен для учебного проекта.</small></div></div></section>
+<section id="contact"><div class="eyebrow">Свяжись с нами</div><h2>Расскажите о своей поездке</h2><form id="request"><label for="name">Ваше имя</label><input id="name" required placeholder="Как к вам обращаться?"><label for="email">Электронная почта</label><input id="email" type="email" required placeholder="mail@example.com"><label for="wish">Пожелания</label><textarea id="wish" placeholder="Куда хотите отправиться?"></textarea><button class="btn" type="submit">Отправить заявку</button><p id="message" aria-live="polite"></p></form></section>
+<footer>Учебный проект туристического агентства «Горизонт» · Автор: Василий</footer>
+<script>
+const destination=document.querySelector('#destination'),people=document.querySelector('#people'),nights=document.querySelector('#nights'),sum=document.querySelector('#sum'),details=document.querySelector('#details');
+function calculate(){const p=Math.max(1,Math.min(10,Number(people.value)||1)),n=Math.max(1,Math.min(30,Number(nights.value)||1));people.value=p;nights.value=n;const total=Number(destination.value)*p;sum.textContent=total.toLocaleString('ru-RU')+' ₽';details.textContent=`${p} ${p===1?'человек':'чел.'} · ${n} ${n===1?'ночь':'ночей'}`;}
+[destination,people,nights].forEach(el=>el.addEventListener('input',calculate));calculate();
+document.querySelector('#request').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#message').textContent='Спасибо! Заявка заполнена. Это демонстрационная форма учебного сайта.';e.target.reset();});
+</script></body></html>
